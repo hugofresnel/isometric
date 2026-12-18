@@ -2,6 +2,13 @@
   "name": "@hugofresnel/isometric",
   "version": "0.1.1",
   "description": "Tiny toolkit for isometric projection, with SVG helpers built in.",
+  "keywords": [
+    "isometric",
+    "projection",
+    "svg",
+    "2d",
+    "3d"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
