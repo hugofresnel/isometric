@@ -1,9 +1,16 @@
 {
-  "name": "isometric",
+  "name": "@hugofresnel/isometric",
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc",
     "test": "tsc && node --test tests/*.ts"
