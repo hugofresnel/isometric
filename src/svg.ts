@@ -3,7 +3,7 @@ import { COS30, SIN30, project, type Point2, type Point3 } from "./iso.js";
 /**
  * Builds an SVG `translate` transform that moves an element to a world point.
  *
- * @param p - The point in world space.
+ * @param point - The point in world space.
  * @returns The transform, e.g. `"translate(0 -10)"`.
  *
  * @example
@@ -11,8 +11,8 @@ import { COS30, SIN30, project, type Point2, type Point3 } from "./iso.js";
  *   <rect width="10" height="10" />
  * </g>`;
  */
-export function translate(p: Point3): string {
-  const { x, y } = project(p);
+export function translate(point: Point3): string {
+  const { x, y } = project(point);
   return `translate(${x} ${y})`;
 }
 
@@ -41,12 +41,12 @@ export type Plane = "top" | "left" | "right";
  * </g>`;
  */
 export function matrix(plane: Plane): string {
-  const m = {
+  const values = {
     top: [COS30, SIN30, -COS30, SIN30, 0, 0],
     left: [COS30, SIN30, 0, 1, 0, 0],
     right: [COS30, -SIN30, 0, 1, 0, 0],
   }[plane];
-  return `matrix(${m.join(" ")})`;
+  return `matrix(${values.join(" ")})`;
 }
 
 /**
@@ -65,5 +65,5 @@ export function matrix(plane: Plane): string {
  * `<path d="${path(face.map(project))}" />`;
  */
 export function path(points: Point2[]): string {
-  return points.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ") + " Z";
+  return points.map((point, index) => `${index ? "L" : "M"}${point.x} ${point.y}`).join(" ") + " Z";
 }

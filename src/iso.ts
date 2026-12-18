@@ -27,16 +27,16 @@ export type Point2 = { x: number; y: number };
  *
  * See {@link Point3} for how the axes are oriented. The world origin is projected to the 2D origin `(0, 0)`.
  *
- * @param p - The point in world space.
+ * @param point - The point in world space.
  * @returns The projected point on the 2D plane.
  *
  * @example
  * project({ x: 1, y: 0, z: 0 }); // { x: 0.866…, y: 0.5 }
  */
-export function project(p: Point3): Point2 {
+export function project(point: Point3): Point2 {
   return {
-    x: (p.x - p.y) * COS30,
-    y: (p.x + p.y) * SIN30 - p.z,
+    x: (point.x - point.y) * COS30,
+    y: (point.x + point.y) * SIN30 - point.z,
   };
 }
 
@@ -45,15 +45,15 @@ export function project(p: Point3): Point2 {
  *
  * This is the inverse of {@link project} once the height is fixed, e.g. to find the ground tile under the mouse.
  *
- * @param p - The point on the 2D plane.
+ * @param point - The point on the 2D plane.
  * @param z - The height of the world point.
  * @returns The world point.
  *
  * @example
  * unproject({ x: 0.866…, y: 0.5 }, 0); // { x: 1, y: 0, z: 0 }
  */
-export function unproject(p: Point2, z: number): Point3 {
-  const a = p.x / COS30;
-  const b = (p.y + z) / SIN30;
-  return { x: (b + a) / 2, y: (b - a) / 2, z };
+export function unproject(point: Point2, z: number): Point3 {
+  const difference = point.x / COS30;
+  const sum = (point.y + z) / SIN30;
+  return { x: (sum + difference) / 2, y: (sum - difference) / 2, z };
 }
