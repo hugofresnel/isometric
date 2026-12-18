@@ -1,22 +1,19 @@
 import { COS30, SIN30, project, type Point2, type Point3 } from "./iso.js";
 
 /**
- * Builds the `d` attribute of an SVG `<path>` describing a closed polygon.
+ * Builds an SVG `translate` transform that moves an element to a world point.
  *
- * @param points - The polygon vertices in SVG space, in drawing order.
- * @returns The path data, e.g. `"M0 0 L10 0 L10 10 Z"`.
+ * @param p - The point in world space.
+ * @returns The transform, e.g. `"translate(0 -10)"`.
  *
  * @example
- * const face: Point3[] = [
- *   { x: 0, y: 0, z: 0 },
- *   { x: 1, y: 0, z: 0 },
- *   { x: 1, y: 1, z: 0 },
- *   { x: 0, y: 1, z: 0 },
- * ];
- * `<path d="${path(face.map(project))}" />`;
+ * `<g transform="${translate({ x: 0, y: 0, z: 10 })} ${matrix("top")}">
+ *   <rect width="10" height="10" />
+ * </g>`;
  */
-export function path(points: Point2[]): string {
-  return points.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ") + " Z";
+export function translate(p: Point3): string {
+  const { x, y } = project(p);
+  return `translate(${x} ${y})`;
 }
 
 /**
@@ -53,17 +50,20 @@ export function matrix(plane: Plane): string {
 }
 
 /**
- * Builds an SVG `translate` transform that moves an element to a world point.
+ * Builds the `d` attribute of an SVG `<path>` describing a closed polygon.
  *
- * @param p - The point in world space.
- * @returns The transform, e.g. `"translate(0 -10)"`.
+ * @param points - The polygon vertices in SVG space, in drawing order.
+ * @returns The path data, e.g. `"M0 0 L10 0 L10 10 Z"`.
  *
  * @example
- * `<g transform="${translate({ x: 0, y: 0, z: 10 })} ${matrix("top")}">
- *   <rect width="10" height="10" />
- * </g>`;
+ * const face: Point3[] = [
+ *   { x: 0, y: 0, z: 0 },
+ *   { x: 1, y: 0, z: 0 },
+ *   { x: 1, y: 1, z: 0 },
+ *   { x: 0, y: 1, z: 0 },
+ * ];
+ * `<path d="${path(face.map(project))}" />`;
  */
-export function translate(p: Point3): string {
-  const { x, y } = project(p);
-  return `translate(${x} ${y})`;
+export function path(points: Point2[]): string {
+  return points.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ") + " Z";
 }
