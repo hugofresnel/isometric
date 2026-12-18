@@ -1,3 +1,6 @@
+export const COS30 = Math.cos(Math.PI / 6);
+export const SIN30 = Math.sin(Math.PI / 6);
+
 /**
  * A point in isometric world space.
  *
@@ -18,9 +21,6 @@ export type Point3 = { x: number; y: number; z: number };
  * - `y`: downward.
  */
 export type Point2 = { x: number; y: number };
-
-const COS30 = Math.cos(Math.PI / 6);
-const SIN30 = Math.sin(Math.PI / 6);
 
 /**
  * Projects a world point onto the 2D plane using true isometric projection.
