@@ -1,0 +1,41 @@
+/**
+ * A point in isometric world space.
+ *
+ * Once projected, the axes appear on screen as:
+ * - `x`: down-right.
+ * - `y`: down-left.
+ * - `z`: straight up (the height).
+ *
+ * `x` and `y` are both 30° below the horizontal.
+ */
+export type Point3 = { x: number; y: number; z: number };
+
+/**
+ * A point on the 2D drawing plane.
+ *
+ * Follows the usual screen convention:
+ * - `x`: to the right.
+ * - `y`: downward.
+ */
+export type Point2 = { x: number; y: number };
+
+const COS30 = Math.cos(Math.PI / 6);
+const SIN30 = Math.sin(Math.PI / 6);
+
+/**
+ * Projects a world point onto the 2D plane using true isometric projection.
+ *
+ * See {@link Point3} for how the axes are oriented. The world origin is projected to the 2D origin `(0, 0)`.
+ *
+ * @param p - The point in world space.
+ * @returns The projected point on the 2D plane.
+ *
+ * @example
+ * project({ x: 1, y: 0, z: 0 }); // { x: 0.866…, y: 0.5 }
+ */
+export function project(p: Point3): Point2 {
+  return {
+    x: (p.x - p.y) * COS30,
+    y: (p.x + p.y) * SIN30 - p.z,
+  };
+}
