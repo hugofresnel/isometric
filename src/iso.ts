@@ -39,3 +39,21 @@ export function project(p: Point3): Point2 {
     y: (p.x + p.y) * SIN30 - p.z,
   };
 }
+
+/**
+ * Finds the world point at height `z` that projects onto a given 2D point.
+ *
+ * This is the inverse of {@link project} once the height is fixed, e.g. to find the ground tile under the mouse.
+ *
+ * @param p - The point on the 2D plane.
+ * @param z - The height of the world point.
+ * @returns The world point.
+ *
+ * @example
+ * unproject({ x: 0.866…, y: 0.5 }, 0); // { x: 1, y: 0, z: 0 }
+ */
+export function unproject(p: Point2, z: number): Point3 {
+  const a = p.x / COS30;
+  const b = (p.y + z) / SIN30;
+  return { x: (b + a) / 2, y: (b - a) / 2, z };
+}

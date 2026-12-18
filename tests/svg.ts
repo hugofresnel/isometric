@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { matrix, path, project, translate, type Point2, type Point3 } from "../dist/index.js";
+import { assertClose } from "./helpers/assert.ts";
 
 describe("translate", () => {
   test("moves to the projected point", () => {
@@ -32,11 +33,6 @@ describe("matrix", () => {
       x: a * point.x + c * point.y + e,
       y: b * point.x + d * point.y + f,
     };
-  }
-
-  function assertClose(actual: Point2, expected: Point2) {
-    assert.ok(Math.abs(actual.x - expected.x) < 1e-12, `x: ${actual.x} != ${expected.x}`);
-    assert.ok(Math.abs(actual.y - expected.y) < 1e-12, `y: ${actual.y} != ${expected.y}`);
   }
 
   test("lays a shape on the top plane", () => {
