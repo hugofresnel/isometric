@@ -1,0 +1,5 @@
+{
+  "name": "Node.js",
+  "image": "node:26.15.1",
+  "remoteUser": "node"
+}

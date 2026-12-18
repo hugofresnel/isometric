@@ -1,6 +1,0 @@
-services:
-  node:
-    image: docker.io/node:26.15.1
-    working_dir: /app
-    volumes:
-      - .:/app
