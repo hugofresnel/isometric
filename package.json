@@ -5,9 +5,11 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "test": "tsc && node --test tests/*.ts"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
   }
 }
