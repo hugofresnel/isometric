@@ -1,4 +1,4 @@
-# isometric
+## About
 
 Tiny toolkit for isometric projection, with SVG helpers built in.
 
@@ -91,3 +91,7 @@ svg * {
   vector-effect: non-scaling-stroke;
 }
 ```
+
+## License
+
+Licensed under the [MIT License](LICENSE).
